@@ -3,124 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHACK Chat - LIB + BuilderHub Global</title>
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="app.css">
-<script src="/socket.io/socket.io.js"></script>
+<title>1989SHACK - Global Live</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;text-align:center;padding:16px}
+.top{color:#FFD700;font-size:34px;font-weight:900;line-height:1.1}
+.sub{color:#ccc;font-size:13px;margin:8px 0 16px}
+.btn{display:block;max-width:420px;margin:10px auto;padding:18px;border-radius:14px;text-decoration:none;font-weight:900;font-size:18px;border:1px solid #333}
+.yellow{background:#FFD700;color:#000}
+.dark{background:#1a1a1a;color:#fff}
+.dark:hover{background:#2a2a2a}
+.section{max-width:420px;margin:24px auto;background:#141414;border:1px solid #222;border-radius:16px;padding:18px;text-align:left}
+.section h2{color:#FFD700;font-size:20px;margin-bottom:10px;text-align:center}
+.section p{font-size:14px;color:#ccc;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.card{background:#1f1f1f;border:1px solid #333;border-radius:12px;padding:14px;text-decoration:none;color:#fff;font-weight:bold;font-size:14px}
+.card span{display:block;font-size:22px}
+input,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font-size:15px}
+.send{background:#FFD700;color:#000;border:none;padding:15px;width:100%;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer}
+.small{font-size:12px;color:#888;margin-top:14px;line-height:1.6}
+.video-box{background:#000;border:1px solid #333;border-radius:12px;padding:30px 10px;margin:10px 0}
+.chat-box{background:#000;border:1px solid #333;border-radius:12px;height:180px;overflow-y:auto;padding:10px;text-align:left;font-size:13px}
+.msg{margin:6px 0;background:#1f1f1f;padding:8px 10px;border-radius:10px}
+</style>
 </head>
 <body>
 
-<header>
-  <div class="logo">SHACK Chat <span>• BuilderHub Global</span></div>
-  <div class="online"><span id="onlineCount">0</span> online</div>
-</header>
+<!-- ORIGIN CORE MAIN -->
+<div class="top">🔥 1989SHACK<br>GLOBAL LIVE</div>
+<div class="sub">Sinoe • Lofa • Grand Cape Mount • Maryland • Monrovia<br>Works on MTN / Lonestar - Low Data</div>
 
-<!-- LIB / GLOBAL TOGGLE -->
-<div class="toggle-wrap">
-  <div class="toggle">
-    <button id="libBtn" class="active" onclick="switchMode('LIB')">LIB 🇱🇷</button>
-    <button id="globalBtn" onclick="switchMode('GLOBAL')">GLOBAL 🌍</button>
-  </div>
-  <p id="modeText">LIB • Monrovia, Liberia — Your Home</p>
+<!-- 4 MAIN BUTTONS - ALL WORKING NOW -->
+<a class="btn yellow" href="#watch">▶️ WATCH GLOBAL LIVE</a>
+<a class="btn dark" href="portal.html">📱 PLATFORMS</a>
+<a class="btn dark" href="#signup">✍️ SIGN UP / JOIN</a>
+<a class="btn dark" href="https://wa.me/+231770443901?text=I%20want%20to%20join%201989SHACK" target="_blank">💬 JOIN ON WHATSAPP</a>
+
+<!-- WATCH SECTION -->
+<div class="section" id="watch">
+<h2>▶️ WATCH GLOBAL LIVE</h2>
+<div class="video-box">
+<p style="font-size:28px">▶️</p>
+<p>Live Stream Coming Soon</p>
+<p style="font-size:12px;margin-top:6px">If video is slow, turn off WiFi and use Mobile Data only.</p>
+</div>
+<p style="text-align:center"><a href="portal.html" style="color:#FFD700;font-weight:bold">See All Platforms →</a></p>
 </div>
 
-<div id="liveBanner" style="background:#ff0000;color:#fff;padding:10px;text-align:center;font-weight:bold;border-radius:10px;margin:10px;">
-  🔴 NOW LIVE: BuilderHub Global — <span id="liveViewers">124</span> watching • <button onclick="openLive()" style="background:#fff;color:#f00;border:none;padding:5px 12px;border-radius:20px;font-weight:bold;">WATCH GLOBAL LIVE</button>
-</div><!-- LOGIN -->
-<div id="loginCard" class="card">
-  <h2>Welcome to SHACK Chat</h2>
-  <input id="username" placeholder="Your name e.g. Blood" />
-  <select id="country">
-    <option>Liberia</option><option>Nigeria</option><option>Ghana</option>
-    <option>Kenya</option><option>Brazil</option><option>USA</option><option>UK</option><option>Other</option>
-  </select>
-  <button class="big-green" onclick="login()">Enter Chat →</button>
-  <button class="install-btn" onclick="installApp()">⬇️ Download SHACK Chat</button>
-  <small>Open in Browser AND Download — Works both ways</small>
-</div>
-
-<!-- MAIN APP -->
-<div id="app" class="hidden">
-  <nav class="tabs">
-  <button onclick="showTab('live',this)">🔴 LIVE</button>
-<button onclick="showTab('platforms',this)">🌍 PLATFORMS</button>
-    <button class="active" onclick="showTab('chats', this)">💬 Chats</button>
-    <button onclick="showTab('nearby', this)">📍 Nearby</button>
-    <button onclick="showTab('groups', this)">👥 Groups</button>
-    <button onclick="showTab('builderhub', this)">🌍 BuilderHub</button>
-  </nav>
-
-  <!-- CHATS -->
-  <div id="tab-chats" class="tab">
-    <div class="chat-list">
-      <div class="chat-item" onclick="openRoom('lib-general','LIB General')"><div class="avatar" style="background:#00A651">L</div><div><b>LIB General</b><p>Everyone in Liberia</p></div><span>Live</span></div>
-      <div class="chat-item" onclick="openRoom('global-builderhub','BuilderHub Global')"><div class="avatar" style="background:#4D96FF">G</div><div><b>BuilderHub Global</b><p>Builders worldwide</p></div><span>Live</span></div>
-      <div class="chat-item" onclick="openRoom('blood-brothers','Blood Brothers')"><div class="avatar" style="background:#FF6B6B">B</div><div><b>Blood Brothers</b><p>1,247 members</p></div><span>5</span></div>
-      <div class="chat-item" onclick="openRoom('life-international','Life International')"><div class="avatar" style="background:#9B5DE5">L</div><div><b>Life International</b><p>342 members</p></div><span>1</span></div>
-    </div>
-  </div>
-
-  <!-- NEARBY -->
-  <div id="tab-nearby" class="tab hidden">
-    <h3 id="nearbyTitle">People Near You • LIB</h3>
-    <div id="nearbyGrid" class="grid"></div>
-  </div>
-
-  <!-- GROUPS -->
-  <div id="tab-groups" class="tab hidden">
-    <div id="groupsList"></div>
-  </div>
-
-  <!-- BUILDERHUB -->
-  <div id="tab-builderhub" class="tab hidden">
-    <div class="builder-card">
-      <h2>🌍 BuilderHub Global</h2>
-      <p>Anyone globally can join. Builders, Creators, Music, Business.</p>
-      <button class="big-green" onclick="openRoom('global-builderhub','BuilderHub Global')">Enter BuilderHub →</button>
-      <div class="stats"><div><b>12,400+</b><span>Builders</span></div><div><b>80+</b><span>Countries</span></div><div><b>Live</b><span>Now</span></div></div>
-    </div>
-  </div>
-
- <!-- CHAT ROOM -->
-<div id="chatRoom" class="hidden">
-  <div class="room-header" style="display:flex;align-items:center;justify-content:space-between;background:#075e54;color:#fff;padding:12px;border-radius:10px 10px 0 0;">
-    <button onclick="closeRoom()" style="background:#fff;color:#075e54;border:none;padding:6px 12px;border-radius:20px;font-weight:bold;">← Back</button>
-    <h3 id="roomTitle" style="margin:0;flex:1;text-align:center;">Chat Room</h3>
-    <span id="roomOnline" style="font-size:12px;background:#25d366;padding:4px 8px;border-radius:20px;">● Online</span>
-  </div>
-
-  <div id="messages" style="background:#ece5dd;height:380px;overflow-y:auto;padding:12px;"></div>
-
-  <div class="input-bar" style="display:flex;gap:8px;padding:10px;background:#f0f2f5;border-radius:0 0 10px 10px;align-items:center;">
-    <button onclick="document.getElementById('msgInput').value+='😀 '" style="border:none;background:#fff;font-size:20px;padding:6px 10px;border-radius:50%;cursor:pointer;">😀</button>
-    <button onclick="document.getElementById('msgInput').value+='🔥 '" style="border:none;background:#fff;font-size:20px;padding:6px 10px;border-radius:50%;cursor:pointer;">🔥</button>
-    <input id="msgInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter') sendMsg()" style="flex:1;padding:12px;border:none;border-radius:20px;outline:none;font-size:15px;">
-    <button class="send" onclick="sendMsg()" style="background:#25d366;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;">Send ➤</button>
-  </div>
-
-  <p style="text-align:center;font-size:12px;color:#888;margin:6px 0 0;">1989SHACK Global • LIB / GLOBAL • Be kind, Blood Brother ❤️</p>
-</div>
-<!-- END CHAT ROOM -->
-
-<script src="app.js"></script>
-<div id="tab-live" class="tab hidden">
-  <h2>🔴 WATCH GLOBAL LIVE</h2>
-  <div style="background:#000;color:#fff;padding:30px;text-align:center;border-radius:12px;">
-    <h1>🔴 LIVE NOW</h1>
-    <p id="liveStatus">Blood is Live — BuilderHub Global</p>
-    <video controls style="width:100%;max-width:500px;background:#111;">
-      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-    </video>
-    <p><button onclick="openRoom('live-global','🔴 GLOBAL LIVE')" class="big-green">Join Live Chat</button></p>
-  </div>
-</div>
-
-<div id="tab-platforms" class="tab hidden">
-  <h2>🌍 1989SHACK On All Platforms</h2>
-  <p>▶️ YouTube — Watch Global Live</p>
-  <p>🎵 TikTok — Shorts & Clips</p>
-  <p>📘 Facebook — Community</p>
-  <p>📸 Instagram — Photos & Reels</p>
-  <p>💬 WhatsApp — Chat Direct</p>
-</div></body>
-</html>
+<!-- PLATFORMS SECTION -->
+<div class="section" id="platforms">
+<h2>📱 ALL PLATFORMS</h2>
+<div class="grid">
+<a class="card" href="portal.html"><span>💬</span>SHACK Chat</a>
+<a class="card" href="portal.html"><span>🛒</span>SHACK Shop

@@ -1,0 +1,36 @@
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f0f2f5}
+header{background:#00A651;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:20px}
+.logo span{font-size:12px;opacity:.9}
+.toggle-wrap{text-align:center;padding:12px;background:#fff}
+.toggle{background:#e8e8e8;border-radius:30px;display:inline-flex;padding:4px}
+.toggle button{border:none;padding:10px 28px;border-radius:25px;font-weight:900;cursor:pointer;background:transparent}
+.toggle button.active{background:#00A651;color:#fff}
+.card{background:#fff;margin:15px;padding:20px;border-radius:15px;text-align:center}
+.card input,.card select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+.big-green{background:#00A651;color:#fff;border:none;padding:14px;width:100%;border-radius:12px;font-weight:900;cursor:pointer;font-size:16px}
+.install-btn{background:#111;color:#fff;border:none;padding:12px;width:100%;border-radius:12px;margin-top:10px;cursor:pointer}
+.hidden{display:none}
+.tabs{display:flex;background:#fff}
+.tabs button{flex:1;padding:12px;border:none;background:#fff;cursor:pointer;font-weight:700}
+.tabs button.active{border-bottom:3px solid #00A651;color:#00A651}
+.chat-item{display:flex;gap:12px;align-items:center;background:#fff;padding:14px;margin:8px;border-radius:12px;cursor:pointer}
+.avatar{width:48px;height:48px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.person{background:#fff;padding:15px;border-radius:15px;text-align:center}
+.person .avatar{margin:0 auto}
+.person button{background:#00A651;color:#fff;border:none;padding:10px;width:100%;border-radius:20px;font-weight:800;margin-top:8px;cursor:pointer}
+.room-header{background:#00A651;color:#fff;padding:12px;display:flex;gap:12px;align-items:center}
+.room-header button{background:none;border:none;color:#fff;font-size:16px;cursor:pointer}
+#messages{height:55vh;overflow-y:auto;padding:12px}
+.msg{max-width:75%;padding:10px 14px;border-radius:15px;margin:6px 0}
+.msg.me{background:#00A651;color:#fff;margin-left:auto}
+.msg.other{background:#fff}
+.input-bar{display:flex;gap:8px;padding:10px;background:#fff;position:fixed;bottom:0;left:0;right:0}
+.input-bar input{flex:1;padding:12px;border-radius:25px;border:1px solid #ddd}
+.input-bar button{border:none;background:none;font-size:20px;cursor:pointer}
+.send{background:#00A651!important;color:#fff;width:45px;height:45px;border-radius:50%}
+.builder-card{background:#fff;margin:12px;padding:20px;border-radius:15px;text-align:center}
+.stats{display:flex;justify-content:space-around;margin-top:15px}
+.stats div{display:flex;flex-direction:column}

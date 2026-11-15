@@ -1,0 +1,14 @@
+@"
+{
+  "name": "1989shack-gaih",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+"@ | Set-Content package.json
+Get-Content package.json
